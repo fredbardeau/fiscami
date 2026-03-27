@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FiscAmi 🇫🇷
 
-## Getting Started
+Assistant IA pour aider les particuliers français à remplir leur déclaration d'impôts.
 
-First, run the development server:
+👉 **[fiscami-gamma.vercel.app](https://fiscami-gamma.vercel.app)**
+
+## Ce que ça fait
+
+- Upload de documents fiscaux (PDF, photos, scans) → extraction automatique des cases DGFIP
+- Chat en langage naturel pour répondre à vos questions fiscales
+- Vérification en temps réel sur impots.gouv.fr et le BOFiP
+- Contrôle de cohérence avant soumission
+- 100% local côté persistance — aucune donnée stockée sur un serveur
+
+## Cas couverts (v1)
+
+Salaires • Enfants à charge et garde alternée • Pension alimentaire • PER et épargne retraite • Compte-titres et assurance-vie • Dons avec reçus fiscaux • Emploi à domicile • Frais de garde
+
+## Stack
+
+- Next.js 14 + Tailwind CSS
+- API Anthropic Claude Sonnet (vision + web search)
+- localStorage pour la session (pas de base de données)
+- Déployé sur Vercel
+
+## Déployer votre propre instance
 
 ```bash
+git clone https://github.com/fredbardeau/fiscami.git
+cd fiscami
+npm install
+cp .env.example .env.local
+# Ajoutez votre ANTHROPIC_API_KEY dans .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Disclaimer
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+FiscAmi est un outil pédagogique. Il ne fournit pas de conseil fiscal au sens légal.
+Vérifiez toujours les recommandations sur [impots.gouv.fr](https://impots.gouv.fr).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Contribuer
 
-## Learn More
+Les contributions sont bienvenues — notamment pour étendre les cas couverts,
+améliorer le prompt système, ou ajouter le connecteur WhatsApp via OpenClaw.
 
-To learn more about Next.js, take a look at the following resources:
+## Licence
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT
